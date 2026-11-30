@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drum Machine</title>
+    <link rel="stylesheet" href="codecamp1drummachine.css">
+</head>
+<body>
+
+    <h1>Your Favourite Drum Machine</h1>
+
+    <p class="instructions">Press D, R, U or M to play sounds (the m-sound is a bit slow)</p>
+
+    <div class="drum-container">
+
+        <div class="pad" id="d">
+            <h2>D</h2>
+            <p>Click d</p>
+        </div>
+
+        <div class="pad" id="r">
+            <h2>R</h2>
+            <p>Click r</p>
+        </div>
+
+        <div class="pad" id="u">
+            <h2>U</h2>
+            <p>Click u</p>
+        </div>
+
+        <div class="pad" id="m">
+            <h2>M</h2>
+            <p>Click m</p>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button id="recordBtn">Start Recording</button>
+        <button id="stopBtn">Stop Recording</button>
+        <button id="playBtn">Play Recording</button>
+    </div>
+
+    <p id="status">Ready</p>
+    <p id="gif"> <img src="duck.gif" alt="duck gif"> </p>
+
+    <script src="codecamp1drummachine.js"></script>
+
+    <script>
+
+        document.getElementById("recordBtn").addEventListener("click", function() {
+            startRecording();
+            document.getElementById("status").textContent = "🔴 Recording...";
+        });
+
+        document.getElementById("stopBtn").addEventListener("click", function() {
+            stopRecording();
+            document.getElementById("status").textContent = "✅ Recording saved";
+        });
+
+        document.getElementById("playBtn").addEventListener("click", function() {
+            playRecording();
+            document.getElementById("status").textContent = "▶️ Playing...";
+        });
+
+        document.addEventListener("keydown", function(event){
+
+            let key = event.key.toLowerCase();
+
+            switch(key){
+
+                case "d":
+                    play("freesound_community-5-107199.mp3");
+                    flashPad("d");
+                    break;
+
+                case "r":
+                    play("freesound_community-8bit-lose-life-sound-wav-97245.mp3");
+                    flashPad("r");
+                    break;
+
+                case "u":
+                    play("advikgam-jump-up-245782.mp3");
+                    flashPad("u");
+                    break;
+
+                case "m":
+                    play("alex_kizenkov-panned-reverbed-hit-642183.mp3");
+                    flashPad("m");
+                    break;
+            }
+        });
+
+        function flashPad(id){
+
+            let pad = document.getElementById(id);
+
+            pad.classList.add("active");
+
+            setTimeout(function(){
+                pad.classList.remove("active");
+            }, 150);
+        }
+
+    </script>
+
+</body>
+</html>
